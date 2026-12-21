@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<meta name="description" content="Karthik Neelagiri — Security Engineer (SOC), security monitoring, SIEM engineering, threat intelligence and AI security projects.">
+<title>Karthik Neelagiri — Security Engineer</title>
+<script>if((!location.hash||location.hash==="#home")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("starting");setTimeout(()=>document.documentElement.classList.remove("starting"),2300)}</script>
+<link rel="preload" href="bebas-neue.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="space-grotesk-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="portrait.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<div class="shell nav">
+<a class="brand" href="#home" aria-label="Karthik Neelagiri home"><span class="kn">KN</span><span class="brand-name">Karthik Neelagiri</span></a>
+<nav id="navigation" class="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#credentials">Credentials</a><a href="#contact" class="mobile-contact">Contact</a></nav>
+<div class="navend">
+<a class="nav-contact" href="#contact">Contact</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" id="menu">Menu</button></div></div>
+<div class="progress" id="progress"></div></header>
+<main>
+<section class="hero" id="home">
+<div class="shell stage">
+<div class="mast" aria-hidden="true">
+<div class="poster">PORTFOLIO</div></div>
+<div class="hero-layout">
+<div class="bio">
+<span class="hello">Hello, I’m</span>
+<h1 aria-label="Karthik Neelagiri"><span>Karthik.</span></h1>
+<div class="job"><i></i>Security Engineer (SOC)</div>
+<p>At <strong>Amenity Forge</strong>, I investigate suspicious sign-ins and build Splunk dashboards to track activity across Active Directory.</p>
+<div class="actions"><a class="primary" href="#projects">Explore projects</a><a href="#experience" class="secondary">Work history</a></div>
+<div class="stats"><a href="#projects"><b>03</b> Projects</a><a href="#research"><b>05</b> Articles</a><a href="#credentials"><b>04</b> Credentials</a></div>
+</div>
+<div class="visual" id="portrait">
+<div class="print">
+<div class="subject"><div class="ink"></div><img src="portrait.webp" fetchpriority="high" alt="Karthik Neelagiri" width="1086" height="1448"><canvas id="photo" aria-hidden="true"></canvas></div>
+<div class="caption">Hyderabad, India</div>
+</div></div>
+<aside class="specialties" aria-label="Areas of focus">
+<a href="#experience"><small>01. <span>Operations</span></small><strong>Security monitoring</strong><span>Splunk alerts, Windows events and packet analysis.</span></a>
+<a href="#cti"><small>02. <span>Intelligence</span></small><strong>Threat intelligence</strong><span>Indicator correlation in MISP and MITRE ATT&amp;CK mapping.</span></a>
+<a href="#projects"><small>03. <span>Research</span></small><strong>AI model security</strong><span>Offline inspection of model weights and unusual activations.</span></a>
+<div class="stack"><span>Splunk</span><span>Python</span><span>MISP</span><span>PyTorch</span></div>
+</aside>
+</div>
+</div>
+</section>
+<section class="section" id="about">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">About me</div><h2>How I investigate</h2></div></div>
+<div class="about-grid">
+<div class="about-copy">
+<p class="big-para">I’m Karthik Neelagiri, a <strong>security engineer in Hyderabad</strong>. At Amenity Forge, I work with the Windows events that reach our SOC through Splunk Universal Forwarders.</p>
+<p>When a successful sign-in follows a string of failures, I check the source, account and timing. Then I look for what the user did next. In my home lab, I replay these scenarios to see which details change the decision to escalate.</p>
+<blockquote class="callout">A useful handover tells the next analyst what I confirmed, what I suspect and what to check next.</blockquote></div>
+<div class="principles">
+<div class="principle"><h3>What triggered the alert?</h3><p>I check the original event against the search that flagged it.</p></div>
+<div class="principle"><h3>What else happened?</h3><p>I match account activity with host logs and network traffic.</p></div>
+<div class="principle"><h3>Who needs to act?</h3><p>I record the evidence, open questions and next steps for the team.</p></div></div></div></div></section>
+<section class="section projects" id="projects">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">Security engineering</div><h2>Selected projects</h2><p>My work on model integrity, shared threat intelligence and alert triage.</p></div></div>
+<article class="feature">
+<div class="feature-top">
+<div class="category">Featured project</div>
+<h3>NeuroFence</h3>
+<p class="subtitle">An offline scanner for model poisoning and backdoors</p>
+<p class="lead">I built NeuroFence to inspect model checkpoints before running them in a connected environment. It checks file integrity, flags unusual activation patterns and exports findings for review.</p>
+</div>
+<div class="specs">
+<div><b>Offline</b><span>Local analysis</span></div>
+<div><b>SHA-256</b><span>Integrity checks</span></div>
+<div><b>PyTorch</b><span>Activation tracking</span></div>
+<div><b>PDF</b><span>Audit reports</span></div>
+</div>
+<div class="feature-tabs"><h4>Scanner architecture</h4>
+<div class="tablist" role="tablist" aria-label="NeuroFence modules"><button id="tab-0" class="tab-btn" role="tab" aria-selected="true" aria-controls="module-info" tabindex="0" data-module="0">Model Sandbox</button><button id="tab-1" class="tab-btn" role="tab" aria-selected="false" aria-controls="module-info" tabindex="-1" data-module="1">Adversarial Fuzzer</button><button id="tab-2" class="tab-btn" role="tab" aria-selected="false" aria-controls="module-info" tabindex="-1" data-module="2">Activation Tracker</button><button id="tab-3" class="tab-btn" role="tab" aria-selected="false" aria-controls="module-info" tabindex="-1" data-module="3">Forensic UI</button></div>
+<div id="module-info" class="tab-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"><h4 id="module-title">Model Sandbox</h4><p id="module-desc">Inspects local safetensors checkpoints and checks file integrity within an isolated loading workflow, without executing arbitrary model code.</p></div></div>
+<div class="linkline"><a class="primary" href="https://github.com/karthik034/NeuroFence" target="_blank" rel="noopener noreferrer">GitHub source</a><a class="secondary" href="https://www.linkedin.com/feed/update/urn:li:activity:7540669707998326784/" target="_blank" rel="noopener noreferrer">Project demo</a></div></article>
+<div class="project-grid">
+<article class="project-card" id="cti">
+<div class="category">Threat intelligence</div><h3>Cyber Threat Intelligence Sharing Platform</h3><p>I used MISP to bring threat feeds together and check where indicators overlapped.</p>
+<div class="metric">500+ <small>indicators managed</small></div><ul><li>IP, domain and hash analysis</li><li>STIX/TAXII threat feed integration</li><li>MITRE ATT&amp;CK mapping for detection coverage</li></ul>
+<div class="tags"><span class="tag">MISP</span><span class="tag">Python</span><span class="tag">REST API</span><span class="tag">MITRE ATT&amp;CK</span></div><a class="text-link" href="https://github.com/karthik034/Threat_Intelligence" target="_blank" rel="noopener noreferrer">View repository</a></article>
+<article class="project-card">
+<div class="category">Personal lab</div><h3>Enterprise SOC &amp; Threat Triage Lab</h3><p>I built a lab to test how an analyst can distinguish a routine sign-in failure from a possible incident.</p><ul><li>Windows Security and Sysmon telemetry ingestion</li><li>PCAP analysis and simulated alert investigations</li><li>CVSS-based scan prioritization and Python reputation checks</li></ul>
+<div class="tags"><span class="tag">Splunk</span><span class="tag">Sentinel</span><span class="tag">Wireshark</span><span class="tag">Nessus</span><span class="tag">Sysmon</span></div><a class="text-link" href="https://medium.com/@karthikneelagiri034/from-alert-to-incident-inside-the-mind-of-a-soc-analyst-d1da68a969bd" target="_blank" rel="noopener noreferrer">Read a simulated investigation</a></article></div></div></section>
+<section class="section" id="skills">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">Technical skills</div><h2>Tools &amp; methods</h2><p>I use these tools for investigations, lab work and security engineering.</p></div></div>
+<div class="filters" role="group" aria-label="Filter technical capabilities"><button class="filter-btn" aria-pressed="true" data-filter="all">All capabilities</button><button class="filter-btn" aria-pressed="false" data-filter="defense">Detection &amp; response</button><button class="filter-btn" aria-pressed="false" data-filter="intel">Threat intel</button><button class="filter-btn" aria-pressed="false" data-filter="network">Network &amp; systems</button><button class="filter-btn" aria-pressed="false" data-filter="engineering">Engineering</button></div>
+<div class="matrix" id="skills-matrix">
+<article class="skill-card" data-categories="defense engineering"><div class="domain">SIEM</div><h3>Log collection</h3><p>Collect Windows telemetry and investigate authentication events across hosts.</p><div class="skill-list"><span>Splunk ES</span><span>Wazuh</span><span>Sysmon</span><span>Universal Forwarders</span></div></article>
+<article class="skill-card" data-categories="defense"><div class="domain">Blue team</div><h3>Incident response</h3><p>Triage alerts, correlate events and document the evidence for escalation.</p><div class="skill-list"><span>Microsoft Sentinel</span><span>SOAR</span><span>Sophos</span></div></article>
+<article class="skill-card" data-categories="intel defense"><div class="domain">Intelligence</div><h3>Threat hunting</h3><p>Connect indicators with adversary techniques and identify gaps in detection.</p><div class="skill-list"><span>MISP</span><span>MITRE ATT&amp;CK</span><span>STIX/TAXII</span><span>Cyber Kill Chain</span></div></article>
+<article class="skill-card" data-categories="network"><div class="domain">Network</div><h3>Traffic analysis</h3><p>Read packet captures and trace connections through network services.</p><div class="skill-list"><span>Wireshark</span><span>TCP/IP</span><span>DNS</span><span>DHCP</span></div></article>
+<article class="skill-card" data-categories="network defense"><div class="domain">Assessment</div><h3>Vulnerability analysis</h3><p>Review scan findings and use risk scores to prioritize remediation.</p><div class="skill-list"><span>Nmap</span><span>Nessus</span><span>Burp Suite</span><span>Metasploit</span><span>CVSS</span><span>OWASP Top 10</span></div></article>
+<article class="skill-card" data-categories="network"><div class="domain">Infrastructure</div><h3>System security</h3><p>Review security events on servers and the controls governing network access.</p><div class="skill-list"><span>Linux</span><span>Windows Server</span><span>Firewalls</span><span>VPN</span><span>IDS/IPS</span><span>VLANs</span></div></article>
+<article class="skill-card" data-categories="engineering intel"><div class="domain">Engineering</div><h3>Security automation</h3><p>Enrich indicators and automate reputation checks in the lab.</p><div class="skill-list"><span>Python</span><span>Bash</span><span>REST APIs</span></div></article>
+<article class="skill-card" data-categories="engineering"><div class="domain">AI security</div><h3>Model forensics</h3><p>Inspect checkpoints and visualize activation patterns in a local desktop application.</p><div class="skill-list"><span>PyTorch</span><span>PyQt6</span><span>Safetensors</span></div></article>
+</div></div></section>
+<section class="section experience" id="experience">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">Career</div><h2>Experience</h2><p>I work full-time at Amenity Forge alongside internships at Infotact Solutions and CyArt Tech.</p></div></div>
+<div class="timeline">
+<div class="timeline-line" aria-hidden="true"></div>
+<article class="role-row">
+<div class="date">NOV 2026 — PRESENT <span class="state">Full-time</span></div>
+<div><h3>Security Engineer (SOC)</h3>
+<div class="company">Amenity Forge · Hyderabad</div><p class="desc">I configure Splunk Enterprise and Universal Forwarders, write searches for authentication and Active Directory events, and review packets and logs during investigations.</p></div>
+<div class="tools"><span class="tag">Splunk Enterprise</span><span class="tag">Universal Forwarders</span><span class="tag">Active Directory</span><span class="tag">SIEM</span></div></article>
+<article class="role-row">
+<div class="date">25 OCT 2026 — 25 JAN 2027 <span class="state">Internship · scheduled end</span></div>
+<div><h3>Security Admin Associate L1</h3>
+<div class="company">Infotact Solutions · Remote</div><p class="desc">I work on security assessments and threat monitoring. I also developed NeuroFence to look for evidence of poisoning and backdoors in AI models.</p></div>
+<div class="tools"><span class="tag">AI Security</span><span class="tag">Security Assessment</span><span class="tag">Python</span></div></article>
+<article class="role-row">
+<div class="date">26 OCT 2026 — PRESENT <span class="state">Current internship</span></div>
+<div><h3>SOC Analyst Intern</h3>
+<div class="company">CyArt Tech · Remote</div><p class="desc">I work on security monitoring projects during a four-month SOC internship.</p></div>
+<div class="tools"><span class="tag">SOC Operations</span><span class="tag">Security Monitoring</span></div></article>
+<article class="role-row">
+<div class="date">JUL 2026 — OCT 2026 <span class="state">Completed internship</span></div>
+<div><h3>SOC Analyst Intern</h3>
+<div class="company">AimNxt Technologies LLP · Hyderabad</div><p class="desc">I correlated alerts with Sysmon logs and inspected network packets in Wireshark as part of my SOC training.</p></div>
+<div class="tools"><span class="tag">Wazuh</span><span class="tag">Splunk</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Sophos</span></div></article></div></div></section>
+<section class="section" id="research">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">Writing &amp; research</div><h2>Field notes</h2></div><a class="text-link" href="https://medium.com/@karthikneelagiri034" target="_blank" rel="noopener noreferrer">All Medium articles</a></div>
+<div class="reading">
+<article class="featured-article">
+<div>
+<div class="eyebrow">Featured · Simulated investigation</div>
+<div class="article-graphic" aria-hidden="true">
+<div class="node">4625</div>
+<div class="connector"></div>
+<div class="node">4624</div>
+<div class="connector"></div>
+<div class="node">IR</div></div><h3>From Alert to Incident: Inside the Mind of a SOC Analyst</h3><p>I walk through a simulated sign-in alert, the SIEM searches I use to verify it and the evidence that would make me escalate.</p></div><a class="text-link" href="https://medium.com/@karthikneelagiri034/from-alert-to-incident-inside-the-mind-of-a-soc-analyst-d1da68a969bd" target="_blank" rel="noopener noreferrer">Read the article</a></article>
+<div class="article-list"><a class="article-link" href="https://medium.com/@karthikneelagiri034/splunk-vs-microsoft-sentinel-which-should-a-fresher-learn-first-fb84926e1d28" target="_blank" rel="noopener noreferrer">
+<div>
+<div class="meta">SIEM · Nov 2026</div><h3>Splunk vs Microsoft Sentinel: Which Should a Fresher Learn First?</h3></div><b>Read</b></a><a class="article-link" href="https://medium.com/@karthikneelagiri034/mitre-att-ck-explained-a-beginners-guide-for-aspiring-cybersecurity-analysts-a5204a236da4" target="_blank" rel="noopener noreferrer">
+<div>
+<div class="meta">Threat intelligence · Oct 2026</div><h3>MITRE ATT&amp;CK Explained: A Beginner’s Guide</h3></div><b>Read</b></a><a class="article-link" href="https://medium.com/@karthikneelagiri034/wireshark-for-beginners-see-whats-happening-on-your-network-90def9eab52d" target="_blank" rel="noopener noreferrer">
+<div>
+<div class="meta">Network security · Sep 2026</div><h3>Wireshark for Beginners: See What’s Happening on Your Network</h3></div><b>Read</b></a><a class="article-link" href="https://medium.com/@karthikneelagiri034/nmap-explained-a-beginners-guide-to-network-scanning-c25c19d86be7" target="_blank" rel="noopener noreferrer">
+<div>
+<div class="meta">Network discovery · Aug 2026</div><h3>Nmap Explained: A Beginner’s Guide to Network Scanning</h3></div><b>Read</b></a></div></div></div></section>
+<section class="section" id="credentials">
+<div class="shell">
+<div class="section-head">
+<div>
+<div class="eyebrow">Certifications &amp; education</div><h2>Credentials</h2></div></div>
+<div class="credential-grid">
+<article class="credential">
+
+<div><h3>Fortinet NSE 1 Certified in Cybersecurity</h3><p>Fortinet · November 2026 – November 2028</p></div></article>
+<article class="credential">
+
+<div><h3>Intro to Splunk (eLearning)</h3><p>Splunk · September 2026</p></div></article>
+<article class="credential">
+
+<div><h3>Ethical Hacking</h3><p>NPTEL · July – October 2025</p></div></article>
+<article class="credential">
+
+<div><h3>Computer Networking – Digital Network Security</h3><p>Alison · October 2026 – October 2028</p></div></article></div>
+<div class="education">
+<article>
+<div class="eyebrow">2023 — 2026</div><h3>B.Tech · Computer Science &amp; Engineering</h3><p>VKR, VNB &amp; AGK College of Engineering, Gudivada</p></article>
+<article>
+<div class="eyebrow">2020 — 2023</div><h3>Diploma · Computer Engineering</h3><p>VKR &amp; VNB Polytechnic</p></article></div></div></section>
+<section class="section contact-section" id="contact">
+<div class="shell">
+<div class="eyebrow">Contact</div><h2>Let’s talk about<br>security engineering.</h2><p class="contact-intro">For SOC roles, project questions or feedback on my writing, email me or connect on LinkedIn.</p>
+<div class="contact-actions"><a class="mail" href="mailto:karthikneelagiri034@gmail.com">karthikneelagiri034@gmail.com</a><button class="primary" type="button" id="copy-email">Copy email</button></div><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+<div class="socials"><a href="https://www.linkedin.com/in/karthik-neelagiri/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/karthik034" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://medium.com/@karthikneelagiri034" target="_blank" rel="noopener noreferrer">Medium</a></div></div></section>
+</main><footer class="shell footer"><span>© 2026 Karthik Neelagiri · Security Engineering</span><a href="#home">Back to top</a></footer>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="transport" role="group" aria-label="Portfolio animations"><span class="team" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="chapter">Intro</span><span class="track" aria-hidden="true"></span><button id="tour" aria-pressed="false" title="Play the full scroll tour">Play tour</button><button id="replay" class="iconbtn" title="Replay this section" aria-label="Replay this section"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.5 7"/></svg></button>
+<button id="motion" class="iconbtn" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="m7 5 11 7-11 7Z"/></svg></button>
+</div>
+<script src="app.js" defer></script>
+</body></html>
