@@ -29,3 +29,16 @@ Alternatively, open the folder with VS Code and use Live Server.
 Deploy index.html, app.js, styles.css, the portrait, fonts and license files together on a static host.
 There is no build step. This is Karthik's implementation of the design
 in the supplied reference recording.
+
+## v2 review candidate
+
+This version keeps the original cinematic tour and uses a faster first-visit
+manual scroll reveal. The Professional mode toggle pauses motion and remembers
+the visitor's preference. Play tour and Replay restore the cinematic experience.
+The public résumé omits the private phone number and certificate IDs.
+
+The included vercel.json is for the production Vercel host. Test the headers in
+a Vercel preview deployment before production. The CSP permits inline styles
+used by the canvas choreography but does not permit inline scripts.
+The case studies link to existing projects and label the sample SOC evidence as
+synthetic. Confirm the public résumé, dates, and project evidence before publishing.
