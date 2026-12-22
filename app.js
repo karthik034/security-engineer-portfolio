@@ -548,7 +548,7 @@ function measure(){
  const y=Math.max(0,scrollY),diff=y-lastY;
  if(reflow)mapText();
  const hh=hero.offsetHeight,den=Math.max(1,document.documentElement.scrollHeight-H);
- const boxes=sections.map(rect),entries=scenes.map(s=>rect(s.parent)),lt=rect(line);
+ const boxes=sections.map(rect),entries=linked||noMotion?null:scenes.map(s=>rect(s.parent)),lt=rect(line);
  portraitFrame=y<hh?rect($('.visual')):null;
  if(diff!==0){
   hover=null;energy=clamp(Math.abs(diff)/70);
@@ -802,6 +802,7 @@ $('#copy-email').addEventListener('click',async()=>{
 // Manual scroll uses the same scene definitions and triggers them on entry.
 {
   const epoch = 16000;
+  const tourDuration = 73.13, tourTimeScale = .82;
   const times = {
     home:0, about:6.22, projects:12.35, skills:32.42, experience:45.7,
     research:51.54, credentials:56.6, contact:61.51
@@ -871,7 +872,8 @@ $('#copy-email').addEventListener('click',async()=>{
     const i=cues.findIndex(p=>p[0]>sec);
     const [a,y0]=cues[i-1], [b,y1]=cues[i];
     const u=clamp((sec-a)/(b-a));
-    scrollTo({top:mix(y0,y1,.4*u+.6*smooth(u)),behavior:'instant'});
+    const top=mix(y0,y1,.4*u+.6*smooth(u));
+    if(Math.abs(top-scrollY)>=.5)scrollTo({top,behavior:'instant'});
     introStart=epoch;
     root.classList.toggle('burst',sec<2.59);
     if(sec>=50&&sec<58)style(root,'--clock',-sec+'s');
@@ -899,7 +901,7 @@ $('#copy-email').addEventListener('click',async()=>{
   const relayout=()=>{cues=null;prev=-100;resize()};
   if(embedded)window.review={seek,relayout};
   else{
-    let playID=0,began=0,pausedAt=0,flight=0,dest=0,wheelTime=0;
+    let playID=0,tourSeconds=0,lastStamp=0,flight=0,dest=0,wheelTime=0;
     function stopFlight(){
       cancelAnimationFrame(flight);flight=0;
     }
@@ -918,7 +920,7 @@ $('#copy-email').addEventListener('click',async()=>{
       introStart+=offset;if(closing)closing+=offset;
       for(const item of active)item.start+=offset;
       for(const g of scenes)if(g.state==='playing'){g.time+=offset;g.end+=offset}
-      now=last=t;pausedAt=0;
+      now=last=t;lastStamp=0;
       document.documentElement.classList.remove('linked');
       tour.textContent='Play tour';tour.title='Play the full scroll tour';
       tour.setAttribute('aria-pressed','false');root.style.removeProperty('--clock');
@@ -926,9 +928,13 @@ $('#copy-email').addEventListener('click',async()=>{
     }
     function progress(stamp){
       if(!linked)return;
-      const seconds=Math.min(73.13,Math.max(0,(stamp-began)/1000));
-      seek(seconds);
-      if(seconds>=73.13){stopTour();return}
+      // Keep the original choreography in a shorter guided pass.
+      // Bound long frame gaps so a busy browser does not jump across reveals.
+      const elapsed=lastStamp?Math.min(100,Math.max(0,stamp-lastStamp)):0;
+      lastStamp=stamp;
+      tourSeconds=Math.min(tourDuration,tourSeconds+elapsed/(1000*tourTimeScale));
+      seek(tourSeconds);
+      if(tourSeconds>=tourDuration){stopTour();return}
       playID=requestAnimationFrame(progress);
     }
     tour.onclick=()=>{
@@ -944,14 +950,14 @@ $('#copy-email').addEventListener('click',async()=>{
       document.documentElement.classList.add('linked');
       tour.textContent='Stop tour';tour.title='Return to manual scrolling';
       tour.setAttribute('aria-pressed','true');
-      relayout();began=performance.now();seek(0);playID=requestAnimationFrame(progress);
+      relayout();tourSeconds=0;lastStamp=performance.now();seek(0);playID=requestAnimationFrame(progress);
     };
     window.stopPortfolioTour=stopTour;
     window.addEventListener('resize',()=>{if(linked){if(W<=960)stopTour();else relayout()}});
     document.addEventListener('visibilitychange',()=>{
       if(!linked)return;
-      if(document.hidden){pausedAt=performance.now();cancelAnimationFrame(playID)}
-      else if(pausedAt){began+=performance.now()-pausedAt;pausedAt=0;playID=requestAnimationFrame(progress)}
+      if(document.hidden){lastStamp=0;cancelAnimationFrame(playID);playID=0}
+      else if(!playID){lastStamp=performance.now();playID=requestAnimationFrame(progress)}
     });
     function takeOver(e){
       stopFlight();if(!tour.contains(e.target))stopTour();
