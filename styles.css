@@ -323,7 +323,7 @@ h1>span{display:block}
  .specialties a{padding-block:clamp(16px,1.3vw,20px)}
  .hero-layout{margin-top:max(-2.55vw,-36px)}
 }
-@media(max-width:960px){#tour{display:none}}
+/* Keep the guided tour available on touch layouts. */
 
 @media(min-width:961px){
  .stage{translate:0 var(--drop,0)}
@@ -393,3 +393,20 @@ body:not(.motion-off) .project-card,body:not(.motion-off) .skill-card{transition
 .credential-proof{margin-top:10px;font:.75rem/1.4 var(--mono);color:#c5c8df;cursor:pointer}
 .credential-proof img{display:block;width:min(100%,460px);height:auto;margin-top:12px;border:1px solid #494043}
 .credential-grid:has(details[open]){align-items:start}
+
+
+/* Keep the existing transport appearance while fitting narrow touch screens. */
+@media(max-width:960px){
+ #tour{min-height:44px;flex:0 0 auto}
+ .transport{max-width:calc(100vw - 14px)}
+}
+@media(max-width:600px){
+ .transport{width:max-content}
+ .transport #chapter{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:11ch}
+ .transport .iconbtn{flex:0 0 44px}
+ #mode-label{white-space:normal;max-width:82px;min-width:64px;text-align:center;line-height:1.18;padding-inline:5px}
+ #tour{padding-inline:7px;margin-inline:1px 2px}
+}
+@media(max-width:390px){
+ .transport #chapter{max-width:7ch}
+}

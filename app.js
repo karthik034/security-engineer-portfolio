@@ -240,11 +240,12 @@ function finishGroup(g){
 function resetGroup(g){
  finishGroup(g);g.items.forEach(resetItem);g.state='ready';
 }
+function tourSceneRatio(g){return W<=960 && g!==scenes[0] ? .62 : 1}
 function begin(g,t,wait=0){
  g.state='playing';g.time=t;g.end=t;
  for(const item of g.items){
   if(item.done)continue;
-  const ratio=linked||g.section===0?1:.58;
+  const ratio=linked?tourSceneRatio(g):g.section===0?1:.58;
   item.start=t+Math.min(wait,linked||g.section===0?wait:300)+(linked?(item.tourDelay??item.delay):item.delay)*ratio;
   item.playDuration=item.duration*ratio;
   g.end=Math.max(g.end,item.start+(item.playDuration??item.duration));active.add(item)
@@ -841,11 +842,43 @@ $('#copy-email').addEventListener('click',async()=>{
       else outline.tourDelay=1570;
     }
     group.at = at;
-    group.until = at+Math.max(...group.items.map(item=>(item.tourDelay??item.delay)+item.duration))/1000;
+    group.span = Math.max(...group.items.map(item=>(item.tourDelay??item.delay)+item.duration))/1000;
+    group.desktopAt = at;
+    group.until = at+group.span;
   }
 
   let cues,prev=-100;
   function plan(){
+    // Stacked mobile sections need their own scroll route. Schedule each
+    // reveal when its actual element enters the viewport, not a desktop row.
+    if(W<=960){
+      const end=Math.max(0,document.documentElement.scrollHeight-H);
+      const starts=[0,10,19,34,47,55,61,67];
+      const position=el=>Math.max(0,Math.min(end,rect(el).top+scrollY-H*.14));
+      cues=[[0,0],[4.8,0],...sections.slice(1).map((el,i)=>[starts[i+1],position(el)]),[71.5,end],[74,end]];
+      for(let i=1;i<cues.length;i++)cues[i][1]=Math.max(cues[i-1][1],cues[i][1]);
+      const entering=y=>{
+        if(y<=0)return 0;
+        for(let i=1;i<cues.length;i++){
+          const [a,y0]=cues[i-1],[b,y1]=cues[i];
+          if(y<=y1&&y1>y0){
+            const x=clamp((y-y0)/(y1-y0));
+            let lo=0,hi=1;
+            for(let j=0;j<12;j++){const m=(lo+hi)/2;if(.4*m+.6*smooth(m)<x)lo=m;else hi=m}
+            return mix(a,b,(lo+hi)/2);
+          }
+        }
+        return 71.5;
+      };
+      for(const group of scenes){
+        const span=group.span*tourSceneRatio(group);
+        const entry=group===scenes[0]?0:entering(rect(group.parent).top+scrollY-H*.86);
+        group.at=Math.max(0,Math.min(entry,tourDuration-span));
+        group.until=group.at+span;
+      }
+      return;
+    }
+    for(const group of scenes){group.at=group.desktopAt;group.until=group.at+group.span}
     // Pin scroll landmarks to the real headings, including after font loading.
     const pos=(selector,fraction)=>rect($(selector)).top+scrollY-fraction*H;
     const head=(name,fraction)=>pos('#'+name+' .section-head',fraction);
@@ -884,7 +917,8 @@ $('#copy-email').addEventListener('click',async()=>{
     introStart=epoch;
     root.classList.toggle('burst',sec<2.59);
     if(sec>=50&&sec<58)style(root,'--clock',-sec+'s');
-    closing=sec>=66.06 ? epoch+66060 : 0;
+    const closingAt=W<=960?68:66.06;
+    closing=sec>=closingAt ? epoch+closingAt*1000 : 0;
     const t=epoch+sec*1000;
     if(jump){
       for(const g of scenes)if(g.state==='playing')resetGroup(g);
@@ -892,7 +926,7 @@ $('#copy-email').addEventListener('click',async()=>{
       lastY=scrollY;energy=0;
     }
     for(const g of scenes){
-      if(sec>=g.until){
+      if(sec>=tourDuration||sec>=g.until){
         if(g.state!=='finished')finishGroup(g);
       }else if(sec>=g.at){
         if(g.state!=='playing'){resetGroup(g);begin(g,epoch+g.at*1000)}
@@ -960,7 +994,7 @@ $('#copy-email').addEventListener('click',async()=>{
       relayout();tourSeconds=0;lastStamp=performance.now();seek(0);playID=requestAnimationFrame(progress);
     };
     window.stopPortfolioTour=stopTour;
-    window.addEventListener('resize',()=>{if(linked){if(W<=960)stopTour();else relayout()}});
+    window.addEventListener('resize',()=>{if(linked)relayout()});
     document.addEventListener('visibilitychange',()=>{
       if(!linked)return;
       if(document.hidden){lastStamp=0;cancelAnimationFrame(playID);playID=0}
