@@ -103,12 +103,19 @@ function scene(node,base=0){
 }
 for(const head of all('.section-head')){
  const {add}=scene(head);
- add('.eyebrow',0,880,'reveal');add('h2',170,1280);
+ // Section labels are optional: revised About content has no eyebrow.
+ if(head.querySelector('.eyebrow'))add('.eyebrow',0,880,'reveal');
+ add('h2',170,1280);
  const desc=head.querySelector('p,a');if(desc)add(desc,550,1230);
 }
 {
- const {add}=scene('.about-copy',250);
- add('p',0,1670);add('p+p',480,1830);add('.callout',1120,1580)
+ const {add,each}=scene('.about-copy',250);
+ // Animate all current About content without requiring optional new blocks.
+ add('p',0,1670);add('p+p',480,1830);
+ each('p:nth-of-type(n+3)',960,240,1670);
+ each('h3',1120,180,1100);
+ each('.socials a',1390,150,880,'reveal');
+ add('.callout',1120,1580)
 }
 all('.principle').forEach((el,i)=>{
  const {add}=scene(el,520+i*510);
