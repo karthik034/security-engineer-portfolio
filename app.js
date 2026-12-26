@@ -929,8 +929,8 @@ $('#copy-email').addEventListener('click',async()=>{
     function progress(stamp){
       if(!linked)return;
       // Keep the original choreography in a shorter guided pass.
-      // Bound long frame gaps so a busy browser does not jump across reveals.
-      const elapsed=lastStamp?Math.min(100,Math.max(0,stamp-lastStamp)):0;
+      // Use real elapsed time so slow frames do not extend the tour duration.
+      const elapsed=lastStamp?Math.max(0,stamp-lastStamp):0;
       lastStamp=stamp;
       tourSeconds=Math.min(tourDuration,tourSeconds+elapsed/(1000*tourTimeScale));
       seek(tourSeconds);
