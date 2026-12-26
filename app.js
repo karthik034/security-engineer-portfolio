@@ -802,7 +802,7 @@ $('#copy-email').addEventListener('click',async()=>{
 // Manual scroll uses the same scene definitions and triggers them on entry.
 {
   const epoch = 16000;
-  const tourDuration = 73.13, tourTimeScale = .82;
+  const tourDuration = 73.13, tourTimeScale = 45/tourDuration;
   const times = {
     home:0, about:6.22, projects:12.35, skills:32.42, experience:45.7,
     research:51.54, credentials:56.6, contact:61.51
