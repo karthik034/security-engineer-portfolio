@@ -65,7 +65,8 @@ h3{font-size:clamp(1.25rem,1.75vw,1.65rem)}
 .hero-layout{position:relative;display:grid;grid-template-columns:36% 26% 27.5%;justify-content:space-between;align-items:end;margin-top:max(-2.25vw,-32px)}
 .bio{transform:translateY(var(--bioY,0));position:relative;z-index:1}
 .hello{display:block;width:fit-content;font:700 clamp(1.9rem,3.4vw,3.2rem)/1 Signature,cursive;transform:rotate(-5deg);transform-origin:left bottom;text-shadow:0 2px 6px #090909}
-h1{font:400 min(7.9vw,114px)/.94 Bebas,sans-serif;width:fit-content;letter-spacing:.005em;background:var(--accent);transform:rotate(-1.8deg);margin:9px 0 23px -2px;padding:.105em .15em .012em;color:#fff}
+h1{font:inherit}
+.given{display:block;font:400 min(7.9vw,114px)/.94 Bebas,sans-serif;width:fit-content;letter-spacing:.005em;background:var(--accent);transform:rotate(-1.8deg);margin:9px 0 23px -2px;padding:.105em .15em .012em;color:#fff}
 .job{font-size:clamp(.8rem,1vw,1rem);text-transform:uppercase;line-height:1.45;letter-spacing:.035em;font-weight:700;display:flex;gap:10px;align-items:center;background:#0e0e0f;padding:6px 9px;width:fit-content}
 .job i{width:7px;height:7px;background:var(--accent);flex-shrink:0}
 .bio p{max-width:410px;width:97%;color:#dbd9da;font-size:clamp(1rem,1.25vw,1.1375rem);line-height:1.53;margin:clamp(15px,1.6vw,26px) 0}
@@ -192,7 +193,7 @@ h1{font:400 min(7.9vw,114px)/.94 Bebas,sans-serif;width:fit-content;letter-spaci
 @media(min-width:1100px) and (max-height:820px){
  .stage{padding-top:37px;padding-bottom:64px}
  .mast{height:min(15.5vw,29vh)}.poster{font-size:min(20.4vw,38vh)}
- h1{margin:6px 0 14px;font-size:min(7.35vw,13vh)}
+ .given{margin:6px 0 14px;font-size:min(7.35vw,13vh)}
  .bio p{margin:13px 0}.stats{margin-top:15px}
  .specialties a{padding:12px 0}.stack{margin-top:15px}
  .visual{max-height:46vh;max-width:37vh;justify-self:center}
@@ -211,7 +212,7 @@ h1{font:400 min(7.9vw,114px)/.94 Bebas,sans-serif;width:fit-content;letter-spaci
  .specialties a{padding:0 0 12px}.specialties small span,.stack{display:none}
  .specialties strong{font-size:1.1rem}.visual{max-width:300px;justify-self:center}
  .hero-layout{margin-top:-1.5vw}
- h1{font-size:9vw;margin:9px 0 17px}
+ .given{font-size:9vw;margin:9px 0 17px}
  .bio p{width:100%}.stats{margin-top:14px}
  .about-grid{gap:5%}.stage{padding-top:62px}.job{letter-spacing:0;font-size:.8125rem}
  .article-link{padding:16px 0}.article-link b{display:none}
@@ -243,7 +244,7 @@ h1{font:400 min(7.9vw,114px)/.94 Bebas,sans-serif;width:fit-content;letter-spaci
  .visual{width:min(56%,216px);order:-1;margin:0 0 16px}
  .caption{font-size:.75rem;padding:5px 9px}
  .bio{width:100%;text-align:center}.hello{margin-inline:auto;font-size:1.9rem}
- h1{font-size:clamp(3.9rem,16vw,5rem);margin:6px auto 14px}
+ .given{font-size:clamp(3.9rem,16vw,5rem);margin:6px auto 14px}
  .job{margin:auto;font-size:.8125rem}
  .bio p{margin:14px auto;max-width:390px;text-wrap:pretty}
  .actions,.stats{justify-content:center}.actions{gap:14px}
@@ -307,7 +308,7 @@ html.linked{scroll-behavior:auto;scrollbar-width:none;overflow-anchor:none}html.
 html.linked .connector:after{animation-play-state:paused;animation-delay:var(--clock,0s)}
 html.linked .topbar{pointer-events:auto}
 html.linked .transport.subtle{opacity:.78}
-h1>span{display:block}
+.given>span{display:block}.given>span::after{content:"."}
 @media(min-width:961px){
  .visual{justify-self:center;width:99%;translate:-2.3vw .85vh;margin-bottom:1px}
  .subject canvas{filter:grayscale(1) brightness(.7) contrast(1.15);transform:translate3d(var(--px,0),var(--py,0),0) scale(.91)}
@@ -316,7 +317,7 @@ h1>span{display:block}
 @media(min-width:961px) and (min-height:821px){
  .stage{padding-top:clamp(30px,3.9vh,50px);padding-bottom:clamp(54px,6.7vh,90px)}
  .mast{height:min(18vw,257px);translate:0 -4.15vh}.poster{font-size:min(25.25vw,362px)}
- .hello,h1,.job{translate:0 -3.1vh}.bio p{translate:0 -1.4vh}
+ .hello,.given,.job{translate:0 -3.1vh}.bio p{translate:0 -1.4vh}
  .actions{flex-direction:column;align-items:start;gap:3px}
  .stats{margin-top:clamp(32px,3.9vw,58px)}
  .specialties{padding-top:clamp(74px,6vw,90px);margin-bottom:10px}

@@ -80,7 +80,7 @@ function scene(node,base=0){
  const {add,each}=scene('.hero');
  add('.mast',1390,1430,'poster');
  add('.hello',1460,1090,'reveal');
- add('h1',1760,1230,'name');
+ add('.given',1760,1230,'name');
  add('.surname',2050,900,'reveal');
  add('.job',2090,1340);
  add('.bio p',1630,1280);
